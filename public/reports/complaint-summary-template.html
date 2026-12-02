@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BaraAction - Complaint Report - Municipality of Lidlidda</title>
+  <style>
+    /* Design Tokens from Section 5 */
+    :root {
+      --brand-navy: #10184A;
+      --brand-blue: #2346A0;
+      --brand-gold: #E6B932;
+      --brand-red: #B4232D;
+      --brand-green: #28734A;
+      --background: #F5F6F8;
+      --surface: #FFFFFF;
+      --border: #DDE2E9;
+      --text-primary: #182230;
+      --text-secondary: #526071;
+      --text-muted: #64748B;
+      --radius-md: 6px;
+      --font-primary: 'Public Sans', 'Inter', 'Arial', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 40px; /* A4 margins */
+      background-color: var(--background);
+    }
+
+    .report-container {
+      max-width: 210mm; /* A4 width */
+      min-height: 297mm; /* A4 height */
+      background-color: var(--surface);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 40mm 30mm; /* Internal margins */
+      position: relative;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+    }
+
+    /* Institutional Header */
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--brand-navy);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .seal-img {
+      width: 60px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header-text {
+      flex: 1;
+      margin-left: 20px;
+    }
+
+    .brand-name {
+      font-size: 24px; /* h2-size approx */
+      font-weight: bold;
+      color: var(--brand-navy);
+      margin: 0;
+    }
+
+    .institution-info {
+      font-size: 12px; /* support-size */
+      color: var(--text-secondary);
+      margin: 2px 0 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .gold-accent {
+      width: 100%;
+      height: 2px;
+      background-color: var(--brand-gold);
+      margin-top: 10px;
+      opacity: 0.8;
+    }
+
+    /* Report Title & Metadata */
+    .report-meta {
+      margin-bottom: 30px;
+    }
+
+    .report-title {
+      font-size: 28px; /* h2-size */
+      font-weight: bold;
+      color: var(--brand-navy);
+      margin: 0 0 10px 0;
+      text-transform: uppercase;
+    }
+
+    .report-details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px; /* table-size */
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    /* Content Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 13px; /* table-size */
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 4px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--surface-muted);
+      color: var(--text-primary);
+      font-weight: bold;
+    }
+
+    .table-striped tbody tr:nth-child(even) {
+      background-color: var(--surface-muted);
+    }
+
+    /* Charts Placeholder (Printable) */
+    .chart-placeholder {
+      height: 100px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    /* Footer */
+    .report-footer {
+      position: absolute;
+      bottom: 40mm;
+      left: 30mm;
+      right: 30mm;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px; /* support-size */
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .page-number {
+      position: absolute;
+      bottom: 20mm;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Print specific rules */
+    @media print {
+      body { background: white; padding: 0; }
+      .report-container { box-shadow: none; border: none; padding: 0; width: 210mm; height: 297mm; margin: 0; position: relative; }
+      .report-container::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 1px solid var(--border); box-sizing: border-box; }
+    }
+  </style>
+</head>
+<body>
+  <div class="report-container">
+    {/* Header */}
+    <div class="report-header">
+      <img src="/images/lidlidda-seal.webp" alt="Seal" class="seal-img" />
+      <div class="header-text">
+        <h1 class="brand-name">BaraAction</h1>
+        <div class="institution-info">
+          Municipality of Lidlidda, Ilocos Sur<br/>
+          Under the supervision of the DILG Municipal Office
+        </div>
+        <div class="gold-accent"></div>
+      </div>
+      <div class="text-right text-support-size text-text-muted">
+        Report Generation Date: <span class="text-text-primary">December 02, 2026</span>
+      </div>
+    </div>
+
+    {/* Title */}
+    <div class="report-meta">
+      <h2 class="report-title">Complaint Handling Summary Report</h2>
+      <div class="report-details">
+        <span>Reporting Period: January 1, 2026 – December 2, 2026</span>
+        <span>Prepared by: DILG Municipal Office</span>
+      </div>
+    </div>
+
+    {/* Main Content */}
+    <section>
+      <h3 class="text-h3-size font-bold text-text-primary mb-4" style="border-bottom: 1px solid var(--border); padding-bottom: 5px;">
+        1. Executive Summary
+      </h3>
+      <p class="text-body-size text-text-primary leading-relaxed mb-6" style="font-size: 14px;">
+        BaraAction has processed a total of 1,240 complaints across 15 participating barangays in Lidlidda. The resolution rate stands at 82%, with Infrastructure and Utilities being the most frequent categories.
+      </p>
+
+      <h3 class="text-h3-size font-bold text-text-primary mb-4" style="border-bottom: 1px solid var(--border); padding-bottom: 5px;">
+        2. Complaint Statistics Table
+      </h3>
+      <table>
+        <thead>
+          <tr style="background-color: var(--surface-muted);">
+            <th style="text-align: left; padding: 8px 4px;">Barangay</th>
+            <th style="text-align: left; padding: 8px 4px;">Total</th>
+            <th style="text-align: left; padding: 8px 4px;">Pending</th>
+            <th style="text-align: left; padding: 8px 4px;">Resolved</th>
+            <th style="text-align: left; padding: 8px 4px;">Closed</th>
+          </tr>
+        </thead>
+        <tbody class="table-striped">
+          <tr><td style="padding: 8px 4px;">Brgy. Burgos</td><td style="padding: 8px 4px;">142</td><td style="padding: 8px 4px;">8</td><td style="padding: 8px 4px;">130</td><td style="padding: 8px 4px;">4</td></tr>
+          <tr><td style="padding: 8px 4px;">Brgy. San Vicente</td><td style="padding: 8px 4px;">98</td><td style="padding: 8px 4px;">5</td><td style="padding: 8px 4px;">90</td><td style="padding: 8px 4px;">3</td></tr>
+          <tr><td style="padding: 8px 4px;">Brgy. Sta. Maria</td><td style="padding: 8px 4px;">115</td><td style="padding: 8px 4px;">12</td><td style="padding: 8px 4px;">100</td><td style="padding: 8px 4px;">3</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="text-h3-size font-bold text-text-primary mb-4" style="border-bottom: 1px solid var(--border); padding-bottom: 5px;">
+        3. Analytics Visualization (Descriptive)
+      </h3>
+      <div class="chart-placeholder">
+        [Institutional Bar Chart: Monthly Complaint Frequency - Institutional Blue #2346A0]
+      </div>
+      <div class="chart-placeholder">
+        [Institutional Donut Chart: Status Distribution - Navy/Blue/Gold/Green/Red]
+      </div>
+    </section>
+
+    {/* Footer */}
+    <div class="report-footer">
+      <div>
+        <span class="font-bold text-brand-navy">BaraAction</span><br/>
+        Community Complaint Handling System
+      </div>
+      <div>
+        Municipality of Lidlidda, Ilocos Sur<br/>
+        DILG Municipal Office Supervision
+      </div>
+    </div>
+    <div class="page-number">Page 1 of 1</div>
+  </div>
+</body>
+</html>
