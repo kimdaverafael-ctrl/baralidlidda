@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Import Public Sans if hosted locally or via CDN (using Inter/Arial fallback as per spec) */
+@font-face {
+  font-family: 'Public Sans';
+  src: local('Public Sans'),
+       url('/fonts/public-sans-regular.woff2') format('woff2'),
+       url('/fonts/public-sans-regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@import './design-tokens.css';
+
+/* Global Institutional Reset */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Swiss-inspired typography and layout */
+.institutional-header {
+  height: var(--header-height);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-nav {
+  width: var(--sidebar-width);
+  background-color: var(--brand-navy);
+  color: #FFFFFF;
+}
+
+.btn-primary {
+  background-color: var(--brand-blue);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-md);
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--primary-active);
+}
+
+.border-thin {
+  border: 1px solid var(--border);
+}
+
+.table-institutional {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--table-size);
+}
+
+.table-institutional th, .table-institutional td {
+  border-bottom: 1px solid var(--border);
+  padding: var(--8px) var(--12px);
+  text-align: left;
+}
+
+.status-submitted { color: var(--brand-blue); background-color: var(--surface-muted); }
+.status-under-review { color: #65469C; background-color: #F3EFFA; }
+.status-assigned { color: #17657A; background-color: #E8F4F7; }
+.status-in-progress { color: var(--warning); background-color: #FFF3D6; }
+.status-resolved { color: var(--brand-green); background-color: #EAF5EE; }
+.status-closed { color: var(--text-secondary); background-color: #EEF1F4; }
+.status-rejected { color: var(--brand-red); background-color: #FDEBEC; }
+.status-reopened { color: #9A5B12; background-color: #FFF3E0; }
+
+/* Accessibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--focus-ring, #5475C7);
+  outline-offset: 2px;
+}
